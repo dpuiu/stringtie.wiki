@@ -93,17 +93,14 @@ to the reference. The median (dark line), interquartile range (dark-red area) an
 ![lower fence](lower.png) and ![upper fence](upper.png), where IQR is interquartile range, Q3 and Q1 are 3rd
 and 1st quartiles respectively.
 
-<figure>
-<img src="pubFOLD_RECALL.png"
-style="padding:6px 0; display: block; margin-left: auto;  margin-right: auto; width: 100%; height: auto;" alt="recall fold" />  
+<img src="pubFOLD_RECALL.png" style="padding:6px 0; display: block; margin-left: auto;  margin-right: auto; width: 100%; height: auto;" alt="recall fold" />  
 
-<figcaption><strong>Fig2.</strong>   Plot shows a decrease in recall (blue) and and increase in
+**Fig2.**   Plot shows a decrease in recall (blue) and and increase in
 fraction of genes with significant expression estimation change (green) associated with a lower
 number of aligned reads used in the assembly. Genes counted for fold change graph were selected as
 those having two or more fold increase or decrease in TPM from the control assembly of full set of
 aligned paired-end reads. Fraction of expressed genes recovered in assembly (Recall) was calculated
-as: <img src="recall.png" alt="recall fold" />.</figcaption>
-</figure>
+as: <img src="recall.png" alt="recall fold" />
 
 Additional statistical evaluations (i.e. Ranking order correlations, precision and per-gene
 analysis) have been computed and plotted to facilitate better understanding of the dataset and
