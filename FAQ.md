@@ -95,8 +95,9 @@ and 1st quartiles respectively.
 
 <figure>
 <img src="pubFOLD_RECALL.png"
-style="padding:6px 0; display: block; margin-left: auto;  margin-right: auto; width: 100%; height: auto;" alt="recall fold" />
-<figcaption><strong>Fig2.</strong> Plot shows a decrease in recall (blue) and and increase in
+style="padding:6px 0; display: block; margin-left: auto;  margin-right: auto; width: 100%; height: auto;" alt="recall fold" />  
+
+<figcaption><strong>Fig2.</strong>   Plot shows a decrease in recall (blue) and and increase in
 fraction of genes with significant expression estimation change (green) associated with a lower
 number of aligned reads used in the assembly. Genes counted for fold change graph were selected as
 those having two or more fold increase or decrease in TPM from the control assembly of full set of
