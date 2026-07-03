@@ -2,13 +2,13 @@
 
 Many transcriptome assemblers have a hard time assembling transcripts in regions where introns have
 been retained, even in a small percentage of transcripts. Here is an example where 
-[RNA-seq data](https://github.com/dpuiu/stringtie/wikidl/mir-17-92.bam) from a human kidney cell line shows
+[RNA-seq data](https://github.com/dpuiu/stringtie/wiki/dl/mir-17-92.bam) from a human kidney cell line shows
 increased transcription activity in the region containing the miR-17-92 cluster, one of the most
 potent oncogenic miRNA polycistrons. The six miRNAs included in the miR-17-92 cluster reside inside
 the third intron of the MIR17HG non-coding RNA. Read alignments across the entire span of this
 intron prevent other transcriptome assemblers from assembling it correctly, but StringTie gets it
 right, as shown here. The BAM alignment file (produced by TopHat2) of the RNA-seq data from this
-region can be downloaded from [here](https://github.com/dpuiu/stringtie/wikidl/mir-17-92.bam).  
+region can be downloaded from [here](https://github.com/dpuiu/stringtie/wiki/dl/mir-17-92.bam).  
   
 <img src="mir-17-92.png"
 style="padding:6px 0; display: block; margin-left: auto;  margin-right: auto;" alt="miR example" />  
@@ -18,7 +18,7 @@ handle them. RNA-seq data from the cytosol of fetal lung fibroblasts (downloaded
 [ENCODE data set](https://genome.ucsc.edu/cgi-bin/hgFileUi?db=hg19&g=wgEncodeCshlLongRnaSeq), GEO accession
 GSM981244) shows a very high level of expression for the COL1A1 gene, although StringTie can still
 handle it. The TopHat alignment BAM file of the RNA-seq data from this region can be downloaded from
-[here](https://github.com/dpuiu/stringtie/wikidl/lung.bam).  
+[here](https://github.com/dpuiu/stringtie/wiki/dl/lung.bam).  
   
 <img src="lung.png" style="padding:6px 0; display: block; margin-left: auto;  margin-right: auto;"
 alt="lung example" />  

@@ -705,7 +705,7 @@ StringTie, but it can improve the accuracy of the transcriptome assembly. To use
 first need to install the [MaSuRCA genome assembler](https://github.com/alekseyzimin/masurca)
 The super-read module from MaSuRCA extends every read in both directions as long
 as this extension is unique. The
-`superreads.pl` script that we provide [here](https://github.com/dpuiu/stringtie/wikidl/superreads.pl) 
+`superreads.pl` script that we provide [here](https://github.com/dpuiu/stringtie/wiki/dl/superreads.pl) 
 identifies pairs of reads that belong
 to the same super-read, and extracts the sequence containing the pair plus the sequence between
 them; i.e., the entire sequence of the original DNA fragment. Thus for example if the original
