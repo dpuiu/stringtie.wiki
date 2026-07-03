@@ -583,7 +583,8 @@ An alternate, faster differential expression analysis workflow can be pursued if
 interest in novel isoforms (i.e. assembled transcripts present in the samples but missing from the
 reference annotation), or if only a well known set of transcripts of interest are targeted by the
 assembly of each RNA-Seq sample and the *"transcript merge"* step.
-<img src="DE_pipeline_refonly.png" style="padding:6px 0; display: block; margin-left: auto;  margin-right: auto;" alt="DE workflow" />
+<img src="DE_pipeline_refonly.png" style="padding:6px 0; display: block; margin-left: auto;  margin-right: auto;" alt="DE workflow" />  
+
 This simplified workflow attempts to directly estimate and analyze the expression of a known set of
 transcripts as given in the *reference annotation* file.
   
@@ -633,49 +634,20 @@ Usage: `prepDE.py [options]`
 generates two CSV files containing the count matrices for genes and transcripts, using the coverage
 values found in the output of stringtie -e  
   
-Options:
+**Options:**
 
-```-h, --help ```
-
-show this help message and exit
-
-```-i INPUT, --input=INPUT, --in=INPUT```
-
-a folder containing all sample sub-directories, or a text file with sample ID and path to its GTF
-file on each line \[default: . \]
-
-```-g G```
-
-where to output the gene count matrix \[default: gene_count_matrix.csv\]
-
-```-t T```
-
-where to output the transcript count matrix \[default: transcript_count_matrix.csv\]
-
-```-l LENGTH, --length=LENGTH```
-
-the average read length \[default: 75\]
-
-```-p PATTERN, --pattern=PATTERN```
-
-a regular expression that selects the sample subdirectories
-
-```-c, --cluster```
-
-whether to cluster genes that overlap with different gene IDs, ignoring ones with geneID pattern
-(see below)
-
-```-s STRING, --string=STRING```
-
-if a different prefix is used for geneIDs assigned by StringTie \[default: MSTRG\]
-
-```-k KEY, --key=KEY```
-
-if clustering, what prefix to use for geneIDs assigned by this script \[default: prepG\]
-
-```--legend=LEGEND```
-
-if clustering, where to output the legend file mapping transcripts to assigned geneIDs \[default:legend.csv\]
+|  |  |
+|----|----|
+| ```-h, --help ``` | show this help message and exit |
+| ```-i INPUT, --input=INPUT, --in=INPUT``` | a folder containing all sample sub-directories, or a text file with sample ID and path to its GTF file on each line \[default: . \] |
+| ```-g G``` | where to output the gene count matrix \[default: gene_count_matrix.csv\] |
+| ```-t T``` | where to output the transcript count matrix \[default: transcript_count_matrix.csv\] |
+| ```-l LENGTH, --length=LENGTH``` | the average read length \[default: 75\] |
+| ```-p PATTERN, --pattern=PATTERN``` | a regular expression that selects the sample subdirectories |
+| ```-c, --cluster``` | whether to cluster genes that overlap with different gene IDs, ignoring ones with geneID pattern (see below) |
+| ```-s STRING, --string=STRING``` | if a different prefix is used for geneIDs assigned by StringTie \[default: MSTRG\] |
+| ```-k KEY, --key=KEY``` | if clustering, what prefix to use for geneIDs assigned by this script \[default: prepG\] |
+| ```--legend=LEGEND``` |  if clustering, where to output the legend file mapping transcripts to assigned geneIDs \[default:legend.csv\] |
 
 These count matrices (CSV files) can then be imported into R for use by DESeq2 and edgeR (using the
 *DESeqDataSetFromMatrix* and *DGEList* functions, respectively).
