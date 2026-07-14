@@ -1,7 +1,7 @@
-# The gffread utility
+# The GffRead Utility
 
 The program **gffread** can be used to validate, filter, convert and perform various other
-operations on GFF files (use <span class="tcode">gffread -h</span> to see the various usage
+operations on GFF files (use `gffread -h` to see the various usage
 options). Because the program shares the same GFF parser code with Cufflinks, Stringtie, and
 gffcompare, it could be used to verify that a GFF file from a certain annotation source is correctly
 "understood" by these programs. Thus the gffread utility can be used to simply read the transcripts
@@ -24,7 +24,7 @@ In order to see the GTF2 version of the same transcripts, the -T option should b
 The examples above also show that gffread can be used to convert a file between GTF2 and GFF3 file
 formats.
 
-# Extracting transcript sequences
+## Extracting transcript sequences
 
 gffread can also be used to generate a FASTA file with the DNA sequences for all transcripts in a
 GFF file. For this operation a fasta file with the genomic sequences have to be provided as well.
@@ -50,17 +50,22 @@ utility prior to running gffread, like this:
 Then in subsequent runs using the -g option gffread will find this FASTA index and use it to speed
 up the extraction of transcript sequences.
 
-# Obtaining gffread
+## Obtaining GffRead
 
-- project on Github: <https://github.com/gpertea/gffread>
+- [project on Github](https://github.com/gpertea/gffread)
 - source package:
-  [gffread-0.12.9.tar.gz](https://github.com/dpuiu/stringtie/wikidl/gffread-0.12.9.tar.gz)
+  [gffread-0.12.9.tar.gz](ftp://ftp.ccb.jhu.edu/pub/software/gffread/gffread-0.12.9.tar.gz)
 - precompiled Linux x86_64 binary (statically built on CentOS 5) :
-  [gffread-0.12.9.Linux_x86_64.tar.gz](https://github.com/dpuiu/stringtie/wikidl/gffread-0.12.9.Linux_x86_64.tar.gz)
+  [gffread-0.12.9.Linux_x86_64.tar.gz](ftp://ftp.ccb.jhu.edu/pub/software/gffread/gffread-0.12.9.Linux_x86_64.tar.gz)
 - precompiled Apple OS X binary (for OS X 10.7 and higher):
-  [gffread-0.12.9.OSX_x86_64.tar.gz](https://github.com/dpuiu/stringtie/wikidl/gffread-0.12.9.OSX_x86_64.tar.gz)
+  [gffread-0.12.9.OSX_x86_64.tar.gz](ftp://ftp.ccb.jhu.edu/pub/software/gffread/gffread-0.12.9.OSX_x86_64.tar.gz)
 
 ## Publication
 
 Pertea G and Pertea M. [**GFF Utilities: GffRead and GffCompare**](https://doi.org/10.12688/f1000research.23297.1). 
 *F1000Research* 2020, 9:304 [DOI:10.12688/f1000research.23297.1](https://doi.org/10.12688/f1000research.23297.1)
+
+
+## Contact Information
+
+You can contact us about gffread at: [gpertea@jhu.edu](mailto:gpertea@jhu.edu?subject=gffread)

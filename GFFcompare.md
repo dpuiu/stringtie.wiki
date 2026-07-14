@@ -1,9 +1,9 @@
-# The gffcompare utility
+# The GffCompare utility
 
-The program [gffcompare](gffcompare.shtml) can be used to compare, merge, annotate and estimate
+The program **gffcompare** can be used to compare, merge, annotate and estimate
 accuracy of one or more GFF files (the "query" files), when compared with a reference annotation
 (also provided as GFF/GTF). A more detailed documentation for the program and its output files can
-be found [here (gffcompare documentation page)](gffcompare.shtml)
+be found [here (gffcompare documentation page)](Manual)
 
 ## Example: evaluating transcript discovery accuracy
 
@@ -66,11 +66,11 @@ in the example above). That output looks like this (partially):
 
 - project on [Github](https://github.com/gpertea/gffcompare)
 - source package:
-  [gffcompare-0.12.10.tar.gz](https://github.com/dpuiu/stringtie/wikidl/gffcompare-0.12.10.tar.gz)
+  [gffcompare-0.12.10.tar.gz](ftp://ftp.ccb.jhu.edu/pub/software/gffcompare/gffcompare-0.12.10.tar.gz)
 - precompiled Linux x86_64 binary (statically built on CentOS 5) :
-  [gffcompare-0.12.10.Linux_x86_64.tar.gz](https://github.com/dpuiu/stringtie/wikidl/gffcompare-0.12.10.Linux_x86_64.tar.gz)
+  [gffcompare-0.12.10.Linux_x86_64.tar.gz](ftp://ftp.ccb.jhu.edu/pub/software/gffcompare/gffcompare-0.12.10.Linux_x86_64.tar.gz)
 - precompiled Apple OS X binary (for OS X 10.7 and higher):
-  [gffcompare-0.12.10.OSX_x86_64.tar.gz](https://github.com/dpuiu/stringtie/wikidl/gffcompare-0.12.10.OSX_x86_64.tar.gz)
+  [gffcompare-0.12.10.OSX_x86_64.tar.gz](ftp://ftp.ccb.jhu.edu/pub/software/gffcompare/gffcompare-0.12.10.OSX_x86_64.tar.gz)
 
 ## Publication
 
