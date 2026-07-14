@@ -1,4 +1,6 @@
-# Running StringTie
+# StringTie<br>Transcript assembly and quantification for RNA-Seq
+
+## Running StringTie
 
 The generic command line for the default usage has this format::
 
@@ -8,7 +10,7 @@ stringtie [-o <output.gtf>] [other_options] <read_alignments.bam>
 
 The main input of the program (*\<read_alignments.bam\>*) must be a SAM, BAM or CRAM file with
 RNA-Seq read alignments sorted by their genomic location (for example the `accepted_hits.bam` file
-produced by [TopHat](https://github.com/dpuiu/tophat/wiki) or the output of
+produced by [TopHat](https://github.com/DaehwanKimLab/tophat) or the output of
 [HISAT2](https://daehwankimlab.github.io/hisat2/) after sorting and converting it using samtools as
 explained below).
 
@@ -33,7 +35,7 @@ be given in between the other options -- the following command line is equivalen
 stringtie <short_read_alns.bam> <long_read_alns.bam> --mix [other_options] [-o <output.gtf>]
 ```
 
-## StringTie options
+### StringTie options
 
 The following optional parameters can be specified when running `stringtie`:
 
@@ -299,11 +301,11 @@ strong evidence for them)</td>
 </tbody>
 </table>
 
-# Input files
+## Input files
 
 StringTie takes as input a SAM, BAM or CRAM file sorted by coordinate (genomic location). This file
 should contain spliced RNA-seq read alignments such as the ones produced by
-[TopHat](https://github.com/dpuiu/tophat/wiki) or 
+[TopHat](https://github.com/DaehwanKimLab/tophat) or 
 [HISAT2](https://daehwankimlab.github.io/hisat2/), or
 STAR. The TopHat output is already sorted, but the SAM ouput from other aligners should be sorted
 using the `samtools` program:
@@ -333,7 +335,7 @@ quality of some spliced alignments (e.g. keeping track of mismatches around junc
 can be retrieved in the case of some CRAM files only when the reference genome sequence is also
 provided.  
 
-## Long reads assembly mode (-L)
+### Long reads assembly mode (-L)
 
 The `-L` option must be used when the input alignment file contains (sorted) spliced alignments of
 long read RNA-seq or cDNA reads. Such alignments can be produced by \`minimap2\` with the \`-ax
@@ -341,7 +343,7 @@ splice\` option, which also generates the necessary \`ts\` tag to indicate the t
 As mentioned above such \`minimap2\` alignment files must be first position-sorted by before they
 can be processed by StringTie.
 
-## Mixed reads assembly mode (--mix)
+### Mixed reads assembly mode (--mix)
 
 With the `--mix` option StringTie can process both short RNA-Seq read alignments (usually aligned
 with TopHat2, HISAT2 or STAR) and long RNA-Seq/cDNA read alignments (usually aligned with
@@ -371,7 +373,7 @@ If the short-read library is rRNA-depleted (total RNA), enabling [nascent-aware 
 while the short reads add depth, so the combination can reconstruct longer isoforms that either
 short- or long-read data alone tends to miss.
 
-## Nascent-aware assembly mode (-N / --nasc)
+### Nascent-aware assembly mode (-N / --nasc)
 
 Many rRNA-depleted libraries (e.g. "Total RNA" or Ribo-Zero protocols) capture a mixture of mature
 and nascent (incompletely spliced) RNA. StringTie3 introduces a **nascent-aware** assembly
@@ -388,7 +390,7 @@ marked with `nascentRNA` in the source column (field 2, in place of `StringTie`)
 The nascent-aware algorithm and its evaluation are described in detail in the 
 [StringTie3 paper](https://rdcu.be/fjwEs) (Shinder *et al.*, *Nature Methods* 2026).  
 
-## Reference annotation transcripts (-G)
+### Reference annotation transcripts (-G)
 
 A reference annotation file in [GTF or GFF3](/software/stringtie/gff.shtml) format can be provided
 to StringTie using the **`-G`** option which can be used as 'guides' for the assembly process and
@@ -403,7 +405,7 @@ transcript ID from the reference annotation file will be shown in StringTie's ou
 `reference_id` attribute can be considered "novel" transcript structures with respect to the
 provided reference annotation.
 
-## Expression estimation mode (-e)
+### Expression estimation mode (-e)
 
 When the **-e** option is used, the reference annotation file `-G` is a *required input* and
 StringTie will not attempt to assemble the input read alignments but instead it will only estimate
@@ -414,7 +416,7 @@ not overlapping any of the given reference transcripts will be ignored, which ma
 considerable speed boost when the given set of reference transcripts is limited to a set of target
 genes for example.
   
-# Output files
+## Output files
 
 **Main Outputs**
 
@@ -535,7 +537,7 @@ coverage, FPKM, and TPM. Then, with this merged GTF, StringTie can re-estimate a
 it again with the `-e` option on the original set of alignment files, as illustrated in the figure
 below.
 
-# Evaluating transcript assemblies
+## Evaluating transcript assemblies
 
 A simple way of getting more information about the transcripts assembled by StringTie (summary of
 gene and transcript counts, novel vs. known etc.), or even performing basic tracking of assembled
@@ -543,7 +545,7 @@ isoforms across multiple RNA-Seq experiments, is to use the
 [gffcompare program](/software/stringtie/gff.shtml#gffcompare). Basic usage information and download options for
 this program can be found on the [GFF utilities page](/software/stringtie/gff.shtml#gffcompare).
 
-# Differential expression analysis
+## Differential expression analysis
 
 Together with [HISAT](https://daehwankimlab.github.io/hisat2/) and
 [Ballgown](https://biorxiv.org/content/early/2014/09/05/003665), StringTie can be used for estimating
@@ -601,14 +603,14 @@ analysis with other tools.
 More information and code examples can be found
 [here](https://bioconductor.org/packages/devel/bioc/vignettes/IsoformSwitchAnalyzeR/inst/doc/IsoformSwitchAnalyzeR.html#examples-visualizations).  
 
-## Using StringTie with DESeq2 and edgeR
+### Using StringTie with DESeq2 and edgeR
 
 [DESeq2](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) and
 [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html) are two popular
 [Bioconductor](https://www.bioconductor.org) packages for analyzing differential expression, which
 take as input a matrix of read counts mapped to particular genomic features (e.g., genes). We
-provide a Python script ([`prepDE.py`](dl/prepDE.py), or the Python 3 version:
-[`prepDE.py3`](dl/prepDE.py3) ) that can be used to extract this read count information directly
+provide a Python script ([`prepDE.py`](ftp://ftp.ccb.jhu.edu/pub/software/stringtie/prepDE.py), or the Python 3 version:
+[`prepDE.py3`](ftp://ftp.ccb.jhu.edu/pub/software/stringtie/prepDE.py3) ) that can be used to extract this read count information directly
 from the files generated by StringTie (run with the `-e` parameter).
 
 *prepDE.py* derives hypothetical read counts for each transcript from the coverage values estimated
@@ -628,7 +630,7 @@ There are two ways to provide input to the prepDE.py script:
 ./sample3/sample3.gtf
 ```
 - Alternatively, one can provide a text file listing sample IDs and their respective paths
-  ([`sample_lst.txt`](dl/sample_lst.txt)).
+  ([`sample_lst.txt`](ftp://ftp.ccb.jhu.edu/pub/software/stringtie/sample_lst.txt)).
 
 Usage: `prepDE.py [options]`  
 generates two CSV files containing the count matrices for genes and transcripts, using the coverage
@@ -652,14 +654,14 @@ values found in the output of stringtie -e
 These count matrices (CSV files) can then be imported into R for use by DESeq2 and edgeR (using the
 *DESeqDataSetFromMatrix* and *DGEList* functions, respectively).
 
-## Protocol: Using StringTie with DESeq2
+### Protocol: Using StringTie with DESeq2
 
 Given a list of GTFs, which were re-estimated upon merging, users can follow the below protocol to
 use DESeq2 for differential expression analysis. To generate GTFs from raw reads follow the
 [StringTie protocol paper](https://www.nature.com/nprot/journal/v11/n9/full/nprot.2016.095.html) (up
 to the Ballgown step).
 
-As described above, `prepDE.py` either accepts a .txt ([`sample_lst.txt`](dl/sample_lst.txt)) file
+As described above, `prepDE.py` either accepts a .txt ([`sample_lst.txt`](ftp://ftp.ccb.jhu.edu/pub/software/stringtie/sample_lst.txt)) file
 listing the sample IDs and the GTFs' paths or by default expects a `ballgown` directory produced by
 StringTie run with the `-B` option. The following steps leads us through generating count matrices
 for genes and transcripts, importing this data into DESeq2, and conducting some basic analysis.
@@ -667,7 +669,7 @@ for genes and transcripts, importing this data into DESeq2, and conducting some 
 1.  Generate count matrices using `prepDE.py`  
     1.  Assuming default `ballgown` directory structure produced by StringTie  
         `$ python prepDE.py`  
-    2.  List of GTFs sample IDs and paths ([`sample_lst.txt`](dl/sample_lst.txt))  
+    2.  List of GTFs sample IDs and paths ([`sample_lst.txt`](ftp://ftp.ccb.jhu.edu/pub/software/stringtie/sample_lst.txt))  
         `$ python prepDE.py -i sample_lst.txt`
 2.  [Install R](https://cran.r-project.org/) and DESeq2. Upon installing R, install DESeq2 on R:  
     `> source("https://bioconductor.org/biocLite.R")`  
@@ -693,7 +695,7 @@ for genes and transcripts, importing this data into DESeq2, and conducting some 
 8.  Sort by adjusted p-value and display  
     `> (resOrdered <- res[order(res$padj), ])`
 
-# Assembling super-reads
+## Assembling super-reads
 
 Although StringTie is primarily a genome-guided approach, it can borrow algorithmic techniques from
 *de novo* genome assembly to help with transcript assembly. Its input can include not only the
@@ -705,7 +707,7 @@ StringTie, but it can improve the accuracy of the transcriptome assembly. To use
 first need to install the [MaSuRCA genome assembler](https://github.com/alekseyzimin/masurca)
 The super-read module from MaSuRCA extends every read in both directions as long
 as this extension is unique. The
-`superreads.pl` script that we provide [here](https://github.com/dpuiu/stringtie/wiki/dl/superreads.pl) 
+`superreads.pl` script that we provide [here](ftp://ftp.ccb.jhu.edu/pub/software/stringtie/superreads.pl) 
 identifies pairs of reads that belong
 to the same super-read, and extracts the sequence containing the pair plus the sequence between
 them; i.e., the entire sequence of the original DNA fragment. Thus for example if the original
@@ -741,7 +743,7 @@ on your system.
 The output files of the `superreads.pl` script (the assembled super-reads file, and the two files
 containing the unassembled paired reads) can be then aligned to a reference genome with your read
 mapper of preference. For instance, you can align them with
-[TopHat2](https://github.com/dpuiu/tophat/wiki) like this:
+[TopHat2](https://github.com/DaehwanKimLab/tophat) like this:
 
 ```
   tophat [options]* <genome_index_base> \

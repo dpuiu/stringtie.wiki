@@ -1,4 +1,6 @@
-# GFF files
+# StringTie<br>Transcript assembly and quantification for RNA-Seq
+
+## GFF files
 
 Many bioinformatics programs represent genes and transcripts in GFF format (**G**eneral **F**eature
 **F**ormat) which simply describes the locations and the attributes of gene and transcript features

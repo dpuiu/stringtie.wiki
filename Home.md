@@ -1,4 +1,6 @@
-# Overview
+# StringTie<br>Transcript assembly and quantification for RNA-Seq
+
+## Overview
 
 **StringTie** is a fast and highly efficient assembler of RNA-Seq alignments into potential
 transcripts. It uses a novel network flow algorithm as well as an optional *de novo* assembly step
@@ -10,7 +12,7 @@ can be processed by specialized software like [Ballgown](https://github.com/alys
 [Cuffdiff](https://cole-trapnell-lab.github.io/cufflinks/cuffdiff/index.html) or other programs
 (DESeq2, edgeR, etc.).
 
-# News
+## News
 
 **11/13/2025 - v3.0.3** release:
 
@@ -87,15 +89,15 @@ can be processed by specialized software like [Ballgown](https://github.com/alys
 - fixed an occasional issue with the `--merge` option
 - made the `-e` compatible with long reads (`-L` option)
 
-*See entire [release history here](history.html).*
+*See entire [release history here](History).*
   
-# Obtaining and installing StringTie
+## Obtaining and installing StringTie
 
 The current version of StringTie can be downloaded from
-[GitHub](https://github.com/dpuiu/stringtie):
+[GitHub](https://github.com/gpertea/stringtie):
 
 ```
-git clone https://github.com/dpuiu/stringtie
+git clone https://github.com/gpertea/stringtie
 cd stringtie
 make release
 ```         
@@ -104,17 +106,17 @@ For evaluating and further processing the GTF output of StringTie, the utility
 [gffcompare](/software/stringtie/gff.shtml#gffcompare) can be downloaded from the 
 [GFF utilities](/software/stringtie/gff.shtml#gffcompare) page.
 
-# Licensing and Contact Information
+## Licensing and Contact Information
 
 StringTie is free, open source software released under an 
 [MIT License <img src="osi-certified-60x50.png" style="vertical-align:middle;" height="50" />](https://opensource.org/licenses/MIT).  
 You can contact us about StringTie at:
 
 For technical issues, bug reports and code contributions please use 
-[StringTie's GitHub repository](https://github.com/dpuiu/stringtie).
+[StringTie's GitHub repository](https://github.com/gpertea/stringtie).
 
   
-# Publications
+## Publications
 
 Shumate A, Wong B, Pertea G, Pertea M 
 [**Improved transcriptome assembly using a hybrid of long and short reads with StringTie**](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009730), 
