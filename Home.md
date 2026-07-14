@@ -103,8 +103,8 @@ make release
 ```         
 
 For evaluating and further processing the GTF output of StringTie, the utility
-[gffcompare](/software/stringtie/gff.shtml#gffcompare) can be downloaded from the 
-[GFF utilities](/software/stringtie/gff.shtml#gffcompare) page.
+[gffcompare](GFFcompare) can be downloaded from the 
+[GFF utilities](GFF) page.
 
 ## Licensing and Contact Information
 

@@ -392,7 +392,7 @@ The nascent-aware algorithm and its evaluation are described in detail in the
 
 ### Reference annotation transcripts (-G)
 
-A reference annotation file in [GTF or GFF3](/software/stringtie/gff.shtml) format can be provided
+A reference annotation file in [GTF or GFF3](GFF) format can be provided
 to StringTie using the **`-G`** option which can be used as 'guides' for the assembly process and
 help improve the transcript structure recovery for those transcripts.
 
@@ -542,8 +542,8 @@ below.
 A simple way of getting more information about the transcripts assembled by StringTie (summary of
 gene and transcript counts, novel vs. known etc.), or even performing basic tracking of assembled
 isoforms across multiple RNA-Seq experiments, is to use the 
-[gffcompare program](/software/stringtie/gff.shtml#gffcompare). Basic usage information and download options for
-this program can be found on the [GFF utilities page](/software/stringtie/gff.shtml#gffcompare).
+[gffcompare program](GFFcompare). Basic usage information and download options for
+this program can be found on the [GFF utilities page](GFFcompare).
 
 ## Differential expression analysis
 

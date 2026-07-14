@@ -132,7 +132,7 @@
   Thanks to a productive summer internship of high school student David Miller there is now a script
   available for converting the output of StringTie into read count tables (at gene and transcript
   levels) which can be then imported into packages like DESeq2 or edgeR in order to estimate
-  differential expression for genes and transcripts. Please check the new [manual section](/software/stringtie/index.shtml?t=manual#deseq) for this DESeq2 and edgeR integration.
+  differential expression for genes and transcripts. Please check the new [manual section](Manual#Using-StringTie-with-DESeq2-and-edgeR) for this DESeq2 and edgeR integration.
 - **5/12/2016 - v1.2.3 release**  
   - StringTie now accepts SAM records (or BAM, with the new `--bam` option) streamed directly at
     **stdin** (when the input file is given as **`-`**), which allows easier integration with
